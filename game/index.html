@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOONLEDGER — Raise the Moon, Keep the Streak</title>
+<meta name="description" content="Open-hand exact-bid card duel: rotating trump, Raise the Moon double-or-nothing, lantern streaks, Anchor flips tricks, 5 talking rivals.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="lanterns" aria-hidden="true"></div>
+  <div id="stars" aria-hidden="true"></div>
+
+  <!-- COVER / TITLE -->
+  <section id="screen-cover" class="screen">
+    <div class="cover-left">
+      <div class="kicker">DUEL OF THE NINE LANTERNS</div>
+      <h1 class="title">MOON<span>LEDGER</span></h1>
+      <p class="hook">Bid <em>exactly</em>. Raise the moon.<br>Keep the <em>streak</em> alive.</p>
+      <div class="raise-banner">☾ RAISE +10&nbsp; <span>✦ STREAK ×2 +2 · ×3 +4</span></div>
+      <div class="modes">
+        <button id="btn-campaign" class="btn primary">▶ CAMPAIGN — 5 RIVALS</button>
+        <button id="btn-quick" class="btn">⚔ QUICK DUEL</button>
+        <button id="btn-daily" class="btn">☾ DAILY MOON</button>
+        <button id="btn-howto" class="btn">? HOW TO PLAY</button>
+        <button id="btn-codex" class="btn">✦ CODEX</button>
+        <button id="btn-continue" class="btn hidden">↻ CONTINUE MATCH</button>
+      </div>
+    </div>
+    <div class="cover-right">
+      <div class="fan" id="cover-fan" aria-hidden="true"></div>
+      <div class="rival-row" id="rival-row"></div>
+    </div>
+  </section>
+
+  <div class="scope-strip hidden" id="scope-strip">OPEN HANDS ✦ TRUMP MOVES ☀→☾→≈ ✦ RAISE +10 ✦ STREAKS ✦ ⚓ LOWEST WINS ✦ 5 RIVALS</div>
+
+  <!-- TABLE -->
+  <section id="screen-table" class="screen hidden">
+    <header id="scorebar">
+      <div class="score-side you"><span class="score-label">YOU</span><span id="score-you" class="score-num">0</span><span id="pips-you" class="pips"></span></div>
+      <div class="score-mid">
+        <div id="round-label">ROUND 1 / 5</div>
+        <div id="trump-banner">TRUMP ☀ SUN <span id="trump-next">→ next ☾ MOON</span></div>
+        <div id="forecast">Bid exactly — exact pays +5</div>
+      </div>
+      <div class="score-side rival"><span id="pips-rival" class="pips"></span><span id="score-rival" class="score-num">0</span><span class="score-label" id="rival-score-name">RIVAL</span></div>
+    </header>
+
+    <div id="table-main">
+      <aside id="rival-panel">
+        <div id="rival-speech">…</div>
+        <div id="rival-portrait"></div>
+        <div id="rival-name">MIRA</div>
+        <div id="rival-bid" class="bid-chip">BID —</div>
+        <div id="rival-streak" class="streak-chip hidden"></div>
+      </aside>
+
+      <div id="felt">
+        <div class="hand-label" id="rival-hand-label">RIVAL — OPEN HAND</div>
+        <div id="hand-rival" class="hand"></div>
+        <div id="trick-trail" title="Lantern trail: who took each trick this round"></div>
+        <div id="trick-zone">
+          <div class="trick-slot" id="slot-rival"><div class="slot-tag">RIVAL</div></div>
+          <div id="trick-banner"></div>
+          <div class="trick-slot" id="slot-you"><div class="slot-tag">YOU</div></div>
+        </div>
+        <div id="bid-panel" class="hidden">
+          <div class="bid-title">YOUR BID — EXACT TRICKS</div>
+          <div id="bid-buttons"></div>
+          <div id="bid-hint"></div>
+        </div>
+        <div id="raise-panel" class="hidden">
+          <div class="raise-title">☾ RAISE THE MOON?</div>
+          <div id="raise-read"></div>
+          <div class="raise-buttons">
+            <button id="btn-raise" class="btn raise-yes">☾ RAISE — EXACT +10</button>
+            <button id="btn-keep" class="btn raise-no">KEEP — EXACT +5</button>
+          </div>
+          <div id="raise-hint">Raised miss costs −4 per trick off (plain miss −2). Keys: R raise · K keep</div>
+        </div>
+        <div class="hand-label you-label">YOUR HAND</div>
+        <div id="hand-you" class="hand"></div>
+      </div>
+
+      <aside id="you-panel">
+        <div class="you-badge">✦</div>
+        <div id="you-name">YOU</div>
+        <div id="you-bid" class="bid-chip">BID —</div>
+        <div id="you-streak" class="streak-chip hidden"></div>
+        <div id="trick-count"></div>
+        <div id="moon-ledger"></div>
+        <button id="btn-menu" class="btn small">☰ MENU</button>
+        <button id="btn-mute" class="btn small">♪ SOUND ON</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="screen-end" class="screen hidden">
+    <div id="end-card">
+      <h2 id="end-title">MATCH WON</h2>
+      <div id="end-score">34 — 26</div>
+      <div id="end-detail"></div>
+      <div id="end-ledger-title">☾ LEDGER — BID → WON</div>
+      <div id="end-history"></div>
+      <div class="end-buttons">
+        <button id="btn-rematch" class="btn primary">↻ REMATCH</button>
+        <button id="btn-next-rival" class="btn hidden">▶ NEXT RIVAL</button>
+        <button id="btn-end-menu" class="btn">☰ MENU</button>
+      </div>
+      <div id="end-lanterns"></div>
+    </div>
+    <div id="end-portrait"></div>
+  </section>
+
+  <!-- OVERLAY PANELS -->
+  <div id="overlay" class="hidden"><div id="overlay-card">
+    <button id="overlay-close" aria-label="Close">✕</button>
+    <div id="overlay-body"></div>
+  </div></div>
+
+  <div id="particles" aria-hidden="true"></div>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

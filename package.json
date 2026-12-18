@@ -1,0 +1,1 @@
+{"license":"MIT","name":"best-card-game-20261218-0000-v4","private":true,"scripts":{"build":"node main.ts","start":"node serve.ts","test":"node tests/engine.test.mjs && node tests/bot.mjs"},"type":"module","version":"4.0.0"}
